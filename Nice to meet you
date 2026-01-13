@@ -1,0 +1,46 @@
+import time
+
+while True:
+    # Introduction and asking for first name
+    print("Hi there. I'd like to get to know you.\n")
+    time.sleep(1)
+    firstname = input("Please type your first name, and press Enter: ")
+
+    # Verifying if first name is spelled correctly
+    print(f"Is this correct? {firstname}")
+    answer1 = input("Please press 'y' or 'n' and press Enter: ").lower()
+
+    if answer1 == "y":
+        print(f"Great, thanks {firstname}!\n")
+        time.sleep(1)
+    elif answer1 == "n":
+        print("Um... you spelled your first name wrong?")
+        time.sleep(1)
+        firstname = input("Okay, please give me the correct spelling: ")
+        print(f"Great, thanks {firstname}!\n")
+        time.sleep(1)
+
+    # Asking for last name
+    lastname = input("Okay, now please type your last name, and press Enter: ")
+
+    # Verifying if it's spelled correctly
+    print(f"Is this correct? {lastname}")
+    answer2 = input("Press 'y' or 'n' and press Enter: ").lower()
+
+    if answer2 == "y":
+        print(f"Sweet, thanks again {firstname}!\n")
+    elif answer2 == "n":
+        # Check if both were wrong for a special message
+        if answer1 == "n":
+            print("OMG, you spelled your last name wrong too?")
+        else:
+            print(f"Wow {firstname}... you spelled your last name wrong?")
+        lastname = input("Okay, what's the correct spelling: ")
+        time.sleep(1)
+        print("\n")
+
+    # Final confirmation
+    print(f"Okay, so your name is {firstname} {lastname}.")
+    print(f"Nice to meet you {firstname}.")
+
+    break
